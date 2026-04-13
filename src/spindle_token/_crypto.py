@@ -14,8 +14,12 @@ from cryptography.hazmat.primitives.kdf.hkdf import HKDF
 DEFAULT_NONCE = bytes([0] * 12)
 
 
+from typing import Any
+
 def make_deterministic_encrypter(key: bytes):
-    def encrypt(message: bytearray | None) -> bytes | None:
+    def encrypt(message: Any) -> Any | None:
+        if hasattr(message, "apply"):
+            return message.apply(encrypt)
         if not message:
             return None
         from cryptography.hazmat.primitives.ciphers.aead import AESGCMSIV
@@ -26,7 +30,9 @@ def make_deterministic_encrypter(key: bytes):
 
 
 def make_deterministic_decrypter(key: bytes):
-    def decrypt(message: bytearray | None) -> bytes | None:
+    def decrypt(message: Any) -> Any | None:
+        if hasattr(message, "apply"):
+            return message.apply(decrypt)
         if not message:
             return None
         from cryptography.hazmat.primitives.ciphers.aead import AESGCMSIV
@@ -37,7 +43,9 @@ def make_deterministic_decrypter(key: bytes):
 
 
 def make_asymmetric_encrypter(public_key: bytes):
-    def encrypt(message: bytearray | None) -> bytes | None:
+    def encrypt(message: Any) -> Any | None:
+        if hasattr(message, "apply"):
+            return message.apply(encrypt)
         if not message:
             return None
         from cryptography.hazmat.primitives.serialization import load_pem_public_key
@@ -58,7 +66,9 @@ def make_asymmetric_encrypter(public_key: bytes):
 
 
 def make_asymmetric_decrypter(private_key: bytes):
-    def decrypt(message: bytearray | None) -> bytes | None:
+    def decrypt(message: Any) -> Any | None:
+        if hasattr(message, "apply"):
+            return message.apply(decrypt)
         if not message:
             return None
         from cryptography.hazmat.primitives.serialization import load_pem_private_key

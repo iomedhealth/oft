@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: stg_spindle_tokens
+    description: "A Python model that tokenizes PII into secure OPPRL tokens."
+    columns:
+      - name: source_person_id
+        description: "The original source identifier for the person."
+        tests:
+          - unique
+          - not_null
+      - name: spindle_token
+        description: "The secure, de-identified OPPRL v2 token."
+        tests:
+          - not_null
+
+  - name: person
+    description: "The final OMOP CDM Person table."
+    columns:
+      - name: person_id
+        description: "The generated integer OMOP person identifier."
+        tests:
+          - unique
+          - not_null
+      - name: person_source_value
+        description: "The de-identified Spindle Token linking the individual across federated datasets."
+        tests:
+          - not_null
+          - unique

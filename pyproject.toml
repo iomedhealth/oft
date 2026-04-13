@@ -6,35 +6,37 @@ authors = [{ name = "Eddie Pantridge", email = "eddie@spindlehealth.com" }]
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
-    "pyspark (>=3.5.0,<4.2.0)",
-    "jellyfish (>=1.0.3,<2.0.0)",
-    "cryptography (>=46.0.5,<47.0.0)",
-    "click (>=8.1.8,<9.0.0)",
-    "phonenumberslite (>=9.0.12,<10.0.0)",
+    "jellyfish>=1.0.3,<2.0.0",
+    "cryptography>=46.0.5,<47.0.0",
+    "click>=8.1.8,<9.0.0",
+    "phonenumberslite>=9.0.12,<10.0.0",
 ]
 
-[dependency-groups]
+[project.optional-dependencies]
+pyspark = ["pyspark>=3.5.0,<4.2.0"]
+pandas = ["pandas>=1.05"]
+polars = ["polars>=0.20.0"]
 test = [
-    "pytest (>=7.2)",
+    "pytest>=7.2",
     # pyspark.testing.utils requires pandas
-    "pandas (>=1.05)",
+    "pandas>=1.05",
     # pyspark.testing.utils requires pyarrow
-    "pyarrow (>=4.0.0)",
+    "pyarrow>=4.0.0",
     # pyspark.testing.utils breaks on numpy 2.0 and above on spark 3.x
     # https://issues.apache.org/jira/browse/SPARK-48710
-    "numpy (<2.0.0)",
-    "setuptools (>=60.0.0)",
-    "pytest-cov (>=6.1.1)",
+    "numpy<2.0.0",
+    "setuptools>=60.0.0",
+    "pytest-cov>=6.1.1",
     "black",
     "mypy",
 ]
 docs = [
-    "mkdocs (>=1.6)",
-    "mkdocs-material (>=9.6.14)",
-    "mkdocstrings (>=0.29)",
-    "mkdocstrings-python (>=1.14.6)",
-    "mkdocs-jupyter (>=0.25.1)",
-    "mkdocs-click (>=0.9.0)",
+    "mkdocs>=1.6",
+    "mkdocs-material>=9.6.14",
+    "mkdocstrings>=0.29",
+    "mkdocstrings-python>=1.14.6",
+    "mkdocs-jupyter>=0.25.1",
+    "mkdocs-click>=0.9.0",
 ]
 
 [project.scripts]

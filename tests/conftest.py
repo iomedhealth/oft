@@ -6,17 +6,48 @@ from cryptography.hazmat.primitives.serialization import (
     NoEncryption,
     PrivateFormat,
 )
-from pyspark.sql import SparkSession
+try:
+    from pyspark.sql import SparkSession
+    HAS_PYSPARK = True
+except ImportError:
+    HAS_PYSPARK = False
+
+
+def pytest_configure(config):
+    config.addinivalue_line("markers", "pyspark: mark a test as a pyspark test")
+    config.addinivalue_line("markers", "pandas: mark a test as a pandas test")
+    config.addinivalue_line("markers", "polars: mark a test as a polars test")
+
+
+def pytest_configure(config):
+    config.addinivalue_line("markers", "pyspark: mark a test as a pyspark test")
+    config.addinivalue_line("markers", "pandas: mark a test as a pandas test")
+    config.addinivalue_line("markers", "polars: mark a test as a polars test")
 
 
 @pytest.fixture(scope="session")
-def spark() -> SparkSession:
+def spark_session():
+    if not HAS_PYSPARK:
+        yield None
+        return
     # For PyArrow 2.0.0 and above, PYARROW_IGNORE_TIMEZONE environment variable must be set
     # to 1 (on the driver and executors).
     os.environ["PYARROW_IGNORE_TIMEZONE"] = "1"
-    return (
-        SparkSession.Builder().appName("spindle-token tests").master("local[2]").getOrCreate()
-    )
+    try:
+        spark = (
+            SparkSession.Builder()
+            .appName("spindle-token tests")
+            .master("local[2]")
+            .config("spark.driver.host", "localhost")
+            .getOrCreate()
+        )
+        yield spark
+    except BaseException as e:
+        yield None
+    finally:
+        if 'spark' in locals() and spark is not None:
+            spark.stop()
+
 
 
 @pytest.fixture(scope="session")
