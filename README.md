@@ -65,6 +65,10 @@ Please refer to the [contributing guide](https://token.spindlehealth.com/CONTRIB
         style="height: 3rem"
     />
 </a>
+<br/>
+<a href="https://iomed.health/">
+    <strong>IOMED</strong>
+</a>
 
 ### Individuals that have contributed
 
