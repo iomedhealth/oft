@@ -50,25 +50,9 @@ Please refer to the [contributing guide](https://token.spindlehealth.com/CONTRIB
 
 ### Organizations that have contributed
 
-<a href="https://spindlehealth.com/">
-    <img
-        src="assets/spindle_health.png"
-        alt="Spindle Health"
-        style="height: 3rem"
-    />
-</a>
-<br/>
-<a href="https://echeloncyber.com/">
-    <img
-        src="assets/echelon_risk_cyber.png"
-        alt="Echelon Risk + Cyber"
-        style="height: 3rem"
-    />
-</a>
-<br/>
-<a href="https://iomed.health/">
-    <strong>IOMED</strong>
-</a>
+* [Spindle Health](https://spindlehealth.com/)
+* [Echelon Risk + Cyber](https://echeloncyber.com/)
+* [IOMED](https://iomed.health/)
 
 ### Individuals that have contributed
 
@@ -76,3 +60,4 @@ Please refer to the [contributing guide](https://token.spindlehealth.com/CONTRIB
 * [Rich Ferris](https://github.com/rtferris) - @rtferris
 * [Erik Dreyer](https://github.com/edreyer) - @edreyer
 * [Eddie Pantridge](https://github.com/erp12) - @erp12
+* [Gabriel Maeztu](https://github.com/gabrielmaeztu) - @gabrielmaeztu
