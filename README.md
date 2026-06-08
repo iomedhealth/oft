@@ -60,4 +60,4 @@ Please refer to the [contributing guide](https://token.spindlehealth.com/CONTRIB
 * [Rich Ferris](https://github.com/rtferris) - @rtferris
 * [Erik Dreyer](https://github.com/edreyer) - @edreyer
 * [Eddie Pantridge](https://github.com/erp12) - @erp12
-* [Gabriel Maeztu](https://github.com/gabrielmaeztu) - @gabrielmaeztu
+* [Gabriel Maeztu](https://github.com/merqurio) - @merqurio
