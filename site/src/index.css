@@ -1,0 +1,25 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-brand-dark: #001C3D;
+  --color-brand-gray: #64748B;
+  --color-brand-teal: #007AFF;
+}
+
+:root {
+  background-color: #FFFFFF;
+  color: #001C3D;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background-color: #007AFF;
+  color: white;
+}

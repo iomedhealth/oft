@@ -1,0 +1,6 @@
+{
+  "name": "OMOP Federated Token (OFT): Federated Data Linkage",
+  "description": "An interactive explanation of federated data linkage using the OMOP Federated Token (OFT) protocol in the OMOP CDM.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
